@@ -34,13 +34,26 @@ const positions = [
 
 const Body = () => {
   return (
-    <View>
+    <View style={styles.container}>
           <Text>Dolgozók</Text>
           <FlatList
               data={employees}
               renderItem={({ item }) => (
-                  <View>
-                      
+                  <View style={styles.itemView}>
+                      <View style={styles.infoBlock}>
+                          <Text style={styles.name}>{ item.name }</Text>
+                          <View style={styles.metaRow}>
+                              <Text style={styles.position}>
+                                  {positions[item.positionId].name ?? `${item.positionId}`}
+                              </Text>
+                              <Text style={styles.dot}>•</Text>
+                              <Text style={styles.city}>{ item.city }</Text>
+                          </View>
+                      </View>
+                      <View style={styles.salaryBox}>
+                          <Text style={styles.salaryValue}>{item.salary}</Text>
+                          <Text style={styles.salaryCurrency}>LTC</Text>
+                      </View>
                   </View>
               )}
           />
@@ -50,4 +63,65 @@ const Body = () => {
 
 export default Body
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+    container: {
+        backgroundColor: 'aliceblue',
+        paddingHorizontal: 20,
+        flex: 1,
+    },
+    itemView: {
+        flexDirection: 'row',
+        backgroundColor: 'white',
+        borderWidth: 1,
+        borderStyle: 'solid',
+        borderColor: 'lightblue',
+        borderRadius: 10,
+        paddingHorizontal: 18,
+        paddingVertical: 20,
+        marginTop: 8,
+        justifyContent: 'space-between',
+    },
+    infoBlock: {
+        marginRight: 10,
+    },
+    name: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#282828',
+    },
+    metaRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    position: {
+        color: 'dodgerblue',
+    },
+    dot: {
+        color: 'dodgerblue',
+        fontSize: 18,
+        
+    },
+    city: {
+        color: 'darkslategray',
+    },
+    salaryBox: {
+        flexDirection: 'row',
+        backgroundColor: 'aliceblue',
+        borderColor: 'lightblue',
+        borderWidth: 1,
+        borderRadius: 6,
+        paddingHorizontal: 14,
+        paddingVertical: 10,
+        alignItems: 'baseline',
+    },
+    salaryValue: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: 'mediumblue',
+        marginRight: 3,
+    },
+    salaryCurrency: {
+        fontSize: 14,
+        color: 'dodgerblue',
+    },
+})
