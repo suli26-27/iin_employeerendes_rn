@@ -32,12 +32,44 @@ const positions = [
     { id: 5, name: 'takarító' },
 ]
 
+const Empty = () => {
+    return (
+        <View>
+            <Text>Nincs adat</Text>
+        </View>
+    )
+}
+
+const employees2: any[] = []
+
+const Footer = () => {
+    return (
+        <View>
+            <Text>Lábléc</Text>
+        </View>
+    )
+}
+
+const Header = () => {
+    return (
+        <View>
+            <Text>Fejrész</Text>
+        </View>
+    )
+}
+
+
 const Body = () => {
   return (
     <View style={styles.container}>
           <Text>Dolgozók</Text>
           <FlatList
+              ListEmptyComponent={Empty}
+              ListFooterComponent={Footer}
+              ListHeaderComponent={Header}
+              showsVerticalScrollIndicator={false}              
               data={employees}
+              keyExtractor={(item) => item.id.toString()}
               renderItem={({ item }) => (
                   <View style={styles.itemView}>
                       <View style={styles.infoBlock}>
